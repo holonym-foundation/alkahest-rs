@@ -27,6 +27,7 @@ pub type DefaultAlkahestClient = AlkahestClient<BaseExtensions>;
 
 pub mod addresses;
 pub mod clients;
+pub mod command_signer;
 pub mod contracts;
 pub mod extensions;
 pub mod fixtures;
