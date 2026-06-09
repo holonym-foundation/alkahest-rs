@@ -10,7 +10,7 @@ use alloy::{
     },
 };
 
-use alloy::signers::local::PrivateKeySigner;
+use crate::command_signer::AlkahestSigner;
 use std::sync::Arc;
 
 use crate::contracts::IEAS::Attestation;
@@ -41,7 +41,7 @@ pub type SharedPublicProvider = Arc<PublicProvider>;
 pub struct ProviderContext {
     pub wallet: SharedWalletProvider,
     pub public: SharedPublicProvider,
-    pub signer: PrivateKeySigner,
+    pub signer: AlkahestSigner,
 }
 
 #[derive(Debug, Clone)]

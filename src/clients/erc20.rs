@@ -1,7 +1,7 @@
 use alloy::dyn_abi::Eip712Domain;
 use alloy::providers::Provider as _;
 use alloy::rpc::types::TransactionReceipt;
-use alloy::signers::local::PrivateKeySigner;
+use crate::command_signer::AlkahestSigner;
 use alloy::signers::{Signature, Signer};
 use alloy::{
     primitives::{Address, Bytes, FixedBytes, U256},
@@ -37,7 +37,7 @@ pub struct Erc20Addresses {
 /// - Collecting payments from fulfilled trades
 #[derive(Clone)]
 pub struct Erc20Module {
-    signer: PrivateKeySigner,
+    signer: AlkahestSigner,
     wallet_provider: WalletProvider,
 
     pub addresses: Erc20Addresses,
@@ -86,7 +86,7 @@ impl Erc20Module {
     /// # Returns
     /// * `Result<Self>` - The initialized client instance
     pub fn new(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         wallet_provider: WalletProvider,
         addresses: Option<Erc20Addresses>,
     ) -> eyre::Result<Self> {
@@ -1133,7 +1133,7 @@ impl AlkahestExtension for Erc20Module {
     type Config = Erc20Addresses;
 
     async fn init(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         providers: ProviderContext,
         config: Option<Self::Config>,
     ) -> eyre::Result<Self> {

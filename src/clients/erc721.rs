@@ -1,6 +1,6 @@
 use alloy::primitives::{Address, Bytes, FixedBytes};
 use alloy::rpc::types::TransactionReceipt;
-use alloy::signers::local::PrivateKeySigner;
+use crate::command_signer::AlkahestSigner;
 use alloy::sol_types::SolValue as _;
 
 use crate::addresses::BASE_SEPOLIA_ADDRESSES;
@@ -31,7 +31,7 @@ pub struct Erc721Addresses {
 /// - Collecting payments from fulfilled trades
 #[derive(Clone)]
 pub struct Erc721Module {
-    signer: PrivateKeySigner,
+    signer: AlkahestSigner,
     wallet_provider: WalletProvider,
 
     pub addresses: Erc721Addresses,
@@ -80,7 +80,7 @@ impl Erc721Module {
     /// # Returns
     /// * `Result<Self>` - The initialized client instance
     pub fn new(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         wallet_provider: WalletProvider,
         addresses: Option<Erc721Addresses>,
     ) -> eyre::Result<Self> {
@@ -614,7 +614,7 @@ impl Erc721Module {
 impl AlkahestExtension for Erc721Module {
     type Config = Erc721Addresses;
     async fn init(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         providers: ProviderContext,
         config: Option<Self::Config>,
     ) -> eyre::Result<Self> {
