@@ -1,5 +1,5 @@
 use alloy::rpc::types::TransactionReceipt;
-use alloy::signers::local::PrivateKeySigner;
+use crate::command_signer::AlkahestSigner;
 use alloy::{
     primitives::{Address, Bytes, FixedBytes, U256},
     sol_types::SolValue,
@@ -32,7 +32,7 @@ pub struct NativeTokenAddresses {
 /// - Collecting payments from fulfilled trades
 #[derive(Clone)]
 pub struct NativeTokenModule {
-    signer: PrivateKeySigner,
+    signer: AlkahestSigner,
     wallet_provider: WalletProvider,
 
     pub addresses: NativeTokenAddresses,
@@ -92,7 +92,7 @@ impl NativeTokenModule {
     /// # Returns
     /// * `Result<Self>` - The initialized client instance
     pub fn new(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         wallet_provider: WalletProvider,
         addresses: Option<NativeTokenAddresses>,
     ) -> eyre::Result<Self> {
@@ -580,7 +580,7 @@ impl AlkahestExtension for NativeTokenModule {
     type Config = NativeTokenAddresses;
 
     async fn init(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         providers: ProviderContext,
         config: Option<Self::Config>,
     ) -> eyre::Result<Self> {

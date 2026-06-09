@@ -1,7 +1,7 @@
 use alloy::primitives::Address;
 use alloy::primitives::{Bytes, FixedBytes};
 use alloy::rpc::types::TransactionReceipt;
-use alloy::signers::local::PrivateKeySigner;
+use crate::command_signer::AlkahestSigner;
 use alloy::sol_types::SolValue as _;
 use serde::{Deserialize, Serialize};
 
@@ -23,7 +23,7 @@ pub struct AttestationAddresses {
 
 #[derive(Clone)]
 pub struct AttestationModule {
-    _signer: PrivateKeySigner,
+    _signer: AlkahestSigner,
     wallet_provider: WalletProvider,
 
     pub addresses: AttestationAddresses,
@@ -72,7 +72,7 @@ impl AttestationModule {
     /// * `rpc_url` - The RPC endpoint URL
     /// * `addresses` - Optional custom contract addresses
     pub fn new(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         wallet_provider: WalletProvider,
         addresses: Option<AttestationAddresses>,
     ) -> eyre::Result<Self> {
@@ -370,7 +370,7 @@ impl AttestationModule {
 impl AlkahestExtension for AttestationModule {
     type Config = AttestationAddresses;
     async fn init(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         providers: crate::types::ProviderContext,
         config: Option<Self::Config>,
     ) -> eyre::Result<Self> {
