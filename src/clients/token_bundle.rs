@@ -1,6 +1,6 @@
 use alloy::primitives::{Address, Bytes, FixedBytes};
 use alloy::rpc::types::TransactionReceipt;
-use alloy::signers::local::PrivateKeySigner;
+use crate::command_signer::AlkahestSigner;
 use alloy::sol_types::SolValue as _;
 use std::collections::HashSet;
 
@@ -31,7 +31,7 @@ pub struct TokenBundleAddresses {
 /// - Collecting payments from fulfilled trades
 #[derive(Clone)]
 pub struct TokenBundleModule {
-    signer: PrivateKeySigner,
+    signer: AlkahestSigner,
     wallet_provider: WalletProvider,
 
     pub addresses: TokenBundleAddresses,
@@ -80,7 +80,7 @@ impl TokenBundleModule {
     /// # Returns
     /// * `Result<Self>` - The initialized client instance
     pub fn new(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         wallet_provider: WalletProvider,
         addresses: Option<TokenBundleAddresses>,
     ) -> eyre::Result<Self> {
@@ -435,7 +435,7 @@ impl AlkahestExtension for TokenBundleModule {
     type Config = TokenBundleAddresses;
 
     async fn init(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         providers: ProviderContext,
         config: Option<Self::Config>,
     ) -> eyre::Result<Self> {

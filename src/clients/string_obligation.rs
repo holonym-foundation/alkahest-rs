@@ -8,9 +8,9 @@ use alloy::providers::Provider;
 use alloy::{
     primitives::{Address, Bytes, FixedBytes},
     rpc::types::TransactionReceipt,
-    signers::local::PrivateKeySigner,
     sol_types::SolValue as _,
 };
+use crate::command_signer::AlkahestSigner;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -21,7 +21,7 @@ pub struct StringObligationAddresses {
 
 #[derive(Clone)]
 pub struct StringObligationModule {
-    _signer: PrivateKeySigner,
+    _signer: AlkahestSigner,
     wallet_provider: WalletProvider,
 
     pub addresses: StringObligationAddresses,
@@ -64,7 +64,7 @@ impl StringObligationModule {
     /// # Returns
     /// * `Result<Self>` - The initialized client instance with all sub-clients configured
     pub fn new(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         wallet_provider: WalletProvider,
         addresses: Option<StringObligationAddresses>,
     ) -> eyre::Result<Self> {
@@ -172,7 +172,7 @@ impl AlkahestExtension for StringObligationModule {
     type Config = StringObligationAddresses;
 
     async fn init(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         providers: ProviderContext,
         config: Option<Self::Config>,
     ) -> eyre::Result<Self> {

@@ -124,7 +124,7 @@ impl AlkahestExtension for OracleModule {
     type Config = OracleAddresses;
 
     async fn init(
-        _signer: alloy::signers::local::PrivateKeySigner,
+        _signer: crate::command_signer::AlkahestSigner,
         providers: crate::types::ProviderContext,
         config: Option<Self::Config>,
     ) -> eyre::Result<Self> {

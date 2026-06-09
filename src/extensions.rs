@@ -1,5 +1,5 @@
 use alloy::primitives::Address;
-use alloy::signers::local::PrivateKeySigner;
+use crate::command_signer::AlkahestSigner;
 use std::any::Any;
 
 // Re-export modules from clients
@@ -33,14 +33,14 @@ pub trait AlkahestExtension: Clone + Send + Sync + 'static {
 
     /// Initialize the extension with its specific configuration
     fn init(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         providers: crate::types::ProviderContext,
         config: Option<Self::Config>,
     ) -> impl std::future::Future<Output = eyre::Result<Self>> + Send;
 
     /// Initialize with default configuration (when Config implements Default)
     fn init_default(
-        signer: PrivateKeySigner,
+        signer: AlkahestSigner,
         providers: crate::types::ProviderContext,
     ) -> impl std::future::Future<Output = eyre::Result<Self>> + Send
     where
@@ -75,7 +75,7 @@ impl AlkahestExtension for NoExtension {
     type Config = ();
 
     async fn init(
-        _signer: PrivateKeySigner,
+        _signer: AlkahestSigner,
         _providers: crate::types::ProviderContext,
         _config: Option<Self::Config>,
     ) -> eyre::Result<Self> {
@@ -104,7 +104,7 @@ impl<A: AlkahestExtension, B: AlkahestExtension> AlkahestExtension for JoinExten
     type Config = ();
 
     async fn init(
-        _private_key: PrivateKeySigner,
+        _private_key: AlkahestSigner,
         _providers: crate::types::ProviderContext,
         _config: Option<Self::Config>,
     ) -> eyre::Result<Self> {
@@ -143,7 +143,7 @@ impl AlkahestExtension for BaseExtensions {
     type Config = DefaultExtensionConfig;
 
     async fn init(
-        private_key: PrivateKeySigner,
+        private_key: AlkahestSigner,
         providers: crate::types::ProviderContext,
         config: Option<DefaultExtensionConfig>,
     ) -> eyre::Result<Self> {
