@@ -115,8 +115,11 @@ impl Erc20Module {
     ) -> eyre::Result<Signature> {
         use alloy::sol;
 
-        // Define the Permit type using the sol! macro
+        // Define the Permit type using the sol! macro. `Serialize` is required so we can build a
+        // `TypedData` and sign via `sign_dynamic_typed_data` (the path the WaaP/command signer can
+        // intercept — see command_signer).
         sol! {
+            #[derive(serde::Serialize)]
             struct Permit {
                 address owner;
                 address spender;
@@ -154,8 +157,11 @@ impl Erc20Module {
             deadline,
         };
 
-        // Sign the typed data according to EIP-712
-        let signature = self.signer.sign_typed_data(&permit, &domain).await?;
+        // Sign the typed data according to EIP-712. Build a TypedData and use
+        // sign_dynamic_typed_data so a command/WaaP signer forwards the structured payload to
+        // `sign-typed-data` (the generic sign_typed_data can't be intercepted to serialize T).
+        let typed_data = alloy::dyn_abi::TypedData::from_struct(&permit, Some(domain));
+        let signature = self.signer.sign_dynamic_typed_data(&typed_data).await?;
 
         Ok(signature)
     }
